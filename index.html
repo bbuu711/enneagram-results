@@ -3,170 +3,297 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>에니어 검사 결과지</title>
-  <link rel="stylesheet" href="style.css?v=20260905_5">
+  <title>포션 부스 · 내면의 틈 에니어그램 결과</title>
+  <meta name="description" content="틈을 발견하고, 틈을 치유할 포션을 처방받는 곳. 내면의 틈 에니어그램 검사 결과를 확인하는 포션 부스입니다.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm/style.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261217_story1">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header class="admin-header">
-      <div class="header-title-wrap">
-        <h1 class="serif-font">📜 에니어 검사 결과지</h1>
-        <p class="pixel-font">내면의 틈 에니어그램 검사 결과 조회 및 심층 데이터 분석 시스템</p>
-      </div>
-      <div class="header-actions">
-        <button id="btn-open-db-modal" class="btn btn-secondary pixel-font" title="Supabase DB 연동 설정">⚙️ DB 연동 설정</button>
-        <a href="https://enneagram-teum.vercel.app" target="_blank" class="btn btn-secondary pixel-font">🔗 검사 사이트 바로가기</a>
-        <button id="btn-export-all-csv" class="btn btn-primary pixel-font">📥 전체 CSV 다운로드</button>
-      </div>
-    </header>
+  <!-- Ambient background -->
+  <div class="sky" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
 
-    <!-- Search Section -->
-    <section class="search-card">
-      <h2 class="search-card-title serif-font">🔍 제출자 검색 및 결과 조회</h2>
-      <div class="search-form">
-        <div class="form-group">
-          <label for="search-name">제출자 성함</label>
-          <input type="text" id="search-name" class="form-input" placeholder="예: 홍길동">
-        </div>
-        <div class="form-group">
-          <label for="search-last4">전화번호 끝 4자리</label>
-          <input type="text" id="search-last4" class="form-input" placeholder="예: 5678" maxlength="4">
-        </div>
-        <button id="btn-search" class="btn btn-primary" style="height: 48px;">조회하기</button>
-        <button id="btn-show-all" class="btn btn-secondary" style="height: 48px;">전체 목록</button>
-      </div>
-      <div id="search-status" class="status-msg"></div>
-    </section>
+  <!-- Top bar -->
+  <header class="topbar" id="topbar">
+    <a href="#intro" class="brand pixel">🧪 POTION BOOTH</a>
+    <nav class="chapter-nav" aria-label="장 이동">
+      <a href="#booth" data-chapter="booth"><span>01</span> 포션 부스</a>
+      <a href="#belong" data-chapter="belong"><span>02</span> 소속 확인</a>
+      <a href="#meaning" data-chapter="meaning"><span>03</span> 틈의 의미</a>
+      <a href="#result" data-chapter="result"><span>04</span> 결과 찾기</a>
+    </nav>
+    <a href="#result" class="topbar-cta pixel">결과 찾기 →</a>
+  </header>
 
-    <!-- Participants Table Section -->
-    <section id="participants-section" class="participants-section">
-      <div class="table-header-wrap">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <h3 class="serif-font" style="color: var(--gold); font-size: 18px;">📋 검사 제출자 목록 (<span id="participant-count">0</span>명)</h3>
-          <span id="db-status-badge" class="badge" style="font-size: 11px; background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3);">DB 확인중...</span>
-        </div>
-        <div style="display: flex; gap: 8px;">
-          <button id="btn-refresh-data" class="btn btn-secondary pixel-font" style="font-size: 12px; padding: 6px 12px;">🔄 실시간 동기화</button>
-          <button id="btn-seed-sample" class="btn btn-secondary pixel-font" style="font-size: 12px; padding: 6px 12px;">+ 테스트 샘플 생성</button>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table pixel-font">
-          <thead>
-            <tr>
-              <th>제출일시</th>
-              <th>이름</th>
-              <th>연락처</th>
-              <th>주유형</th>
-              <th>날개</th>
-              <th>1~9번 유형별 점수 요약</th>
-              <th>관리</th>
-            </tr>
-          </thead>
-          <tbody id="participants-tbody">
-            <!-- Table rows will be injected by JavaScript -->
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Detailed Report Card -->
-    <article id="report-card" class="report-card">
-      <!-- Report Header / Profile -->
-      <div class="report-header">
-        <div>
-          <div style="font-size: 13px; color: var(--gold); margin-bottom: 4px;" class="pixel-font">✦ 에니어 검사 결과지 (ENEAGRAM RESULT)</div>
-          <h2 id="report-name" class="report-user-name serif-font">방랑자</h2>
-          <div class="report-user-meta pixel-font">
-            <span id="report-age">연령: -</span>
-            <span>•</span>
-            <span id="report-job">직업: -</span>
-            <span>•</span>
-            <span id="report-contact">연락처: -</span>
-            <span>•</span>
-            <span id="report-date">검사일시: -</span>
-          </div>
-        </div>
-        <div>
-          <span id="report-primary-badge" class="badge badge-gold" style="font-size: 16px; padding: 8px 16px;">주유형: 1번 시계공</span>
-        </div>
-      </div>
-
-      <!-- Section 1: Top 3 Archetypes -->
-      <h3 class="report-section-title pixel-font">🏆 최상위 3대 에니어그램 유형</h3>
-      <div class="top3-grid" id="top3-container">
-        <!-- Top 3 cards injected here -->
-      </div>
-
-      <!-- Section 2: 1~9 Types Detailed Scores Grid -->
-      <h3 class="report-section-title pixel-font">🔢 1~9번 유형별 전체 점수 및 순위</h3>
-      <div class="all-scores-grid" id="all-scores-container">
-        <!-- 9 Score cards injected here -->
-      </div>
-
-      <!-- Section 3: Wing Analysis -->
-      <h3 class="report-section-title pixel-font">🪽 날개(Wing) 정밀 분석</h3>
-      <div class="wing-box" id="wing-container">
-        <!-- Wing details injected here -->
-      </div>
-
-      <!-- Section 4: 3 Core Triad Energies -->
-      <h3 class="report-section-title pixel-font">⚡ 3대 핵심 에너지 센터 (가슴 / 머리 / 장)</h3>
-      <div class="triad-grid" id="triad-container">
-        <!-- Triad cards injected here -->
-      </div>
-
-      <!-- Section 5: Visual Charts Grid -->
-      <h3 class="report-section-title pixel-font">📊 심층 데이터 분석 그래프</h3>
-      <div class="charts-grid">
-        <div class="chart-card">
-          <div class="chart-title pixel-font">📈 1~9번 유형 점수 분포도</div>
-          <div class="chart-canvas-wrap">
-            <canvas id="scoresBarChart"></canvas>
-          </div>
-        </div>
-        <div class="chart-card">
-          <div class="chart-title pixel-font">🕸️ 3대 에너지 & 유형 다면 레이더</div>
-          <div class="chart-canvas-wrap">
-            <canvas id="triadRadarChart"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Action Footer -->
-      <div class="report-actions">
-        <button id="btn-export-single-csv" class="btn btn-primary pixel-font">📥 이 리포트 CSV 저장</button>
-        <button id="btn-print-report" class="btn btn-secondary pixel-font">🖨️ 인쇄 / PDF 저장</button>
-        <button id="btn-close-report" class="btn btn-secondary pixel-font">목록으로</button>
-      </div>
-    </article>
+  <!-- Scroll progress potion -->
+  <div class="progress-potion" aria-hidden="true">
+    <div class="progress-potion-neck"></div>
+    <div class="progress-potion-body"><div class="progress-potion-fill" id="potion-fill"></div></div>
   </div>
 
-  <!-- DB Settings Modal -->
-  <div id="db-modal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 999; justify-content: center; align-items: center; padding: 20px;">
-    <div class="search-card" style="max-width: 540px; width: 100%; border: 2px solid var(--gold); box-shadow: 0 0 30px rgba(0,0,0,0.9);">
-      <h3 class="serif-font" style="color: var(--gold); font-size: 22px; margin-bottom: 12px;">⚙️ Supabase 클라우드 DB 연동 설정</h3>
-      <p class="pixel-font" style="font-size: 13px; color: #94a3b8; line-height: 1.6; margin-bottom: 18px;">
-        검사 사이트와 실시간으로 데이터를 공유하기 위한 Supabase 접속 정보를 입력합니다. (한 번 저장하면 영구 연동됩니다.)
-      </p>
-      <div class="form-group" style="margin-bottom: 12px;">
-        <label class="pixel-font">Supabase Project URL</label>
-        <input type="text" id="cfg-supabase-url" class="form-input pixel-font" placeholder="https://xyzcompany.supabase.co">
+  <main>
+    <!-- ===== INTRO ===== -->
+    <section id="intro" class="intro">
+      <div class="intro-art reveal" data-anim="zoom">
+        <img src="assets/booth_hero.jpg" alt="밤하늘 아래 빛나는 포션이 진열된 포션 부스">
       </div>
-      <div class="form-group" style="margin-bottom: 18px;">
-        <label class="pixel-font">Supabase Anon Public API Key</label>
-        <input type="text" id="cfg-supabase-key" class="form-input pixel-font" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6...">
+      <div class="intro-copy">
+        <p class="eyebrow pixel reveal">내면의 틈 · ENNEAGRAM POTION BOOTH</p>
+        <h1 class="serif reveal" data-delay="1">틈을 치유하는<br><em>포션 부스</em></h1>
+        <p class="lead reveal" data-delay="2">당신이 발견한 틈에 꼭 맞는 포션을 처방해 드립니다.</p>
       </div>
-      <div style="display: flex; justify-content: flex-end; gap: 10px;">
-        <button id="btn-cancel-db" class="btn btn-secondary pixel-font">취소</button>
-        <button id="btn-save-db" class="btn btn-primary pixel-font">저장 및 실시간 연결</button>
-      </div>
-    </div>
-  </div>
+      <a href="#booth" class="scroll-cue pixel" aria-label="아래로 스크롤">
+        <span>SCROLL</span>
+        <i></i>
+      </a>
+    </section>
 
-  <script src="script.js?v=20260905_clean_v2"></script>
+    <!-- ===== CH 1. POTION BOOTH ===== -->
+    <section id="booth" class="chapter">
+      <div class="chapter-head">
+        <p class="chapter-label pixel reveal">CHAPTER 01</p>
+        <h2 class="serif reveal" data-delay="1">여기는 <em>포션 부스</em>입니다</h2>
+      </div>
+
+      <div class="story-lines">
+        <p class="reveal">에니어 검사로 자신의 <strong>틈</strong>을 찾은 여행자들이 찾아오는 곳.</p>
+        <p class="reveal">포션 부스는 그 틈을 해결할 수 있는 <strong>포션</strong>, 곧 나만의 방법을 알려주는 상담 부스입니다.</p>
+      </div>
+
+      <ol class="flow">
+        <li class="flow-step reveal" data-delay="0">
+          <div class="flow-icon">🔍</div>
+          <p class="flow-num pixel">STEP 1</p>
+          <h3 class="serif">틈을 알려드려요</h3>
+          <p>검사 결과로 나에게 어떤 틈이 있는지 함께 살펴봅니다.</p>
+        </li>
+        <li class="flow-arrow reveal" data-delay="1" aria-hidden="true">✦</li>
+        <li class="flow-step reveal" data-delay="2">
+          <div class="flow-icon">🧪</div>
+          <p class="flow-num pixel">STEP 2</p>
+          <h3 class="serif">포션을 처방해요</h3>
+          <p>그 틈을 어떻게 해결할 수 있는지 방향을 알려드립니다.</p>
+        </li>
+        <li class="flow-arrow reveal" data-delay="3" aria-hidden="true">✦</li>
+        <li class="flow-step reveal" data-delay="4">
+          <div class="flow-icon">🚪</div>
+          <p class="flow-num pixel">STEP 3</p>
+          <h3 class="serif">현실로 돌아가요</h3>
+          <p>틈을 치유하며 살아갈 수 있도록 끝까지 안내합니다.</p>
+        </li>
+      </ol>
+
+      <blockquote class="big-quote serif reveal">
+        이 틈을 해결해야<br>
+        결국, <em>현실 세계</em>로 돌아갈 수 있습니다.
+      </blockquote>
+    </section>
+
+    <!-- ===== CH 2. AFFILIATION ===== -->
+    <section id="belong" class="chapter">
+      <div class="chapter-head">
+        <p class="chapter-label pixel reveal">CHAPTER 02</p>
+        <h2 class="serif reveal" data-delay="1">소속 확인</h2>
+      </div>
+
+      <div class="belong-grid">
+        <figure class="belong-poster reveal" data-anim="left">
+          <img src="assets/sadari_poster.jpg" alt="(사) 찾아가는 복지문화협회 사다리 프로젝트 5기 참여자 모집 포스터">
+        </figure>
+
+        <div class="belong-copy">
+          <div class="id-card reveal" data-anim="right">
+            <p class="id-card-label pixel">✦ 후원 · 장소 제공</p>
+            <h3 class="serif">사다리 프로젝트</h3>
+            <p class="id-card-org">(사) 찾아가는 복지문화협회</p>
+            <p class="id-card-desc">청년들 간의 격차를 줄이고, 모두가 더 나은 미래로 나아갈 수 있도록 지원합니다.</p>
+            <ul class="tag-row">
+              <li>진로 코칭</li>
+              <li>심리 상담</li>
+              <li>전액 지원</li>
+            </ul>
+          </div>
+
+          <div class="story-lines compact">
+            <p class="reveal">사다리 프로젝트가 <strong>이 게임의 취지</strong>에 공감해 장소를 후원해 주셨고, 덕분에 이 전시가 열리게 되었습니다.</p>
+            <p class="reveal" data-delay="1">그리고 전시에 참가한 여러분의 이야기를 듣기 위해, <strong>코칭사(틈 힐러)</strong>도 함께하고 있습니다.</p>
+          </div>
+
+          <a class="text-link pixel reveal" data-delay="2" href="https://www.icvw.net" target="_blank" rel="noopener">협회 홈페이지 www.icvw.net ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CH 3. MEANING OF 틈 ===== -->
+    <section id="meaning" class="chapter">
+      <div class="chapter-head">
+        <p class="chapter-label pixel reveal">CHAPTER 03</p>
+        <h2 class="serif reveal" data-delay="1">틈이 알려주는 <em>나</em></h2>
+      </div>
+
+      <div class="story-lines center">
+        <p class="reveal">사실 <strong>틈</strong>은 누구나 가지고 있습니다.</p>
+        <p class="reveal" data-delay="1">중요한 건 그 틈을 <strong>얼마나 알고, 어떻게 다루며 살아가느냐</strong>입니다.</p>
+      </div>
+
+      <div class="contrast">
+        <div class="contrast-side before reveal" data-anim="left">
+          <p class="contrast-tag pixel">틈을 모를 때</p>
+          <h3 class="serif">가려야 할 오점</h3>
+          <p>그저 숨기고 싶은 것,<br>콤플렉스로만 남습니다.</p>
+        </div>
+        <div class="contrast-art reveal" data-anim="zoom">
+          <img src="assets/crack_potion.jpg" alt="금 간 틈 사이로 보랏빛이 새어 나오는 포션 병">
+        </div>
+        <div class="contrast-side after reveal" data-anim="right">
+          <p class="contrast-tag pixel">틈을 알 때</p>
+          <h3 class="serif">나를 설명하는 열쇠</h3>
+          <p>나만의 고유한 특성이자,<br>나라는 사람을 설명하는 키가 됩니다.</p>
+        </div>
+      </div>
+
+      <blockquote class="big-quote serif reveal">
+        그래서 오늘, 포션 부스에서<br>
+        <em>나의 틈</em>을 알아보고, 더 나아가 <em>나</em>를 알아봅니다.
+      </blockquote>
+
+      <!-- Coaching journey -->
+      <div class="journey">
+        <div class="journey-head">
+          <p class="chapter-label pixel reveal">FREE COACHING · 5회기</p>
+          <h3 class="serif reveal" data-delay="1">틈을 다루는 법까지,<br>5회기 무료 코칭 여정</h3>
+          <p class="reveal" data-delay="2">틈을 알아보는 것에서 끝나지 않고, 틈을 해결하고 다루는 법까지 이어지는 5회기 무료 코칭을 진행하고 있습니다.<br>오늘은 후원 덕분에 <strong>틈에 대해 알려주는 1회기</strong>를 전시 참가자 모두에게 무료로 제공합니다.</p>
+        </div>
+
+        <div class="journey-map reveal" id="journey-map" data-anim="zoom">
+          <img src="assets/coaching_map.jpg" alt="포션 부스에서 출발해 숲, 수정 동굴, 연금술사의 탑을 지나 현실 세계의 문으로 이어지는 코칭 여정 지도">
+          <span class="waypoint" style="left:14.9%;top:61.2%" data-step="1"><b>1</b><em>틈 발견</em></span>
+          <span class="waypoint" style="left:31.4%;top:47.4%" data-step="2"><b>2</b><em>틈의 뿌리</em></span>
+          <span class="waypoint" style="left:48.7%;top:64.8%" data-step="3"><b>3</b><em>틈 속의 빛</em></span>
+          <span class="waypoint" style="left:66.4%;top:60.8%" data-step="4"><b>4</b><em>포션 조제</em></span>
+          <span class="waypoint" style="left:86.5%;top:55.6%" data-step="5"><b>5</b><em>현실 귀환</em></span>
+        </div>
+
+        <ol class="sessions">
+          <li class="session today reveal">
+            <div class="session-num pixel">1회기</div>
+            <div class="session-body">
+              <p class="session-badge pixel">TODAY · 오늘 부스에서 무료</p>
+              <h4 class="serif">틈 발견 <span>· 포션 부스</span></h4>
+              <p>에니어 검사 결과로 나의 주유형과 날개, 에너지 중심을 함께 읽고, 나에게 있는 틈에 이름을 붙여 봅니다.</p>
+            </div>
+          </li>
+          <li class="session reveal">
+            <div class="session-num pixel">2회기</div>
+            <div class="session-body">
+              <p class="session-badge pixel">1:1 대면 코칭</p>
+              <h4 class="serif">틈의 뿌리 <span>· 안개 숲</span></h4>
+              <p>내 삶의 장면(관계, 일, 감정) 속에서 틈이 드러나는 순간과 반복되는 패턴을 찾고, 그 아래 숨은 두려움과 바람을 함께 들여다봅니다.</p>
+            </div>
+          </li>
+          <li class="session reveal">
+            <div class="session-num pixel">3회기</div>
+            <div class="session-body">
+              <p class="session-badge pixel">1:1 대면 코칭</p>
+              <h4 class="serif">틈 속의 빛 <span>· 수정 동굴</span></h4>
+              <p>틈을 고쳐야 할 약점이 아닌 나만의 강점과 가치로 다시 바라봅니다. 내가 건강할 때와 지칠 때의 모습을 비교하며 나를 더 깊이 이해합니다.</p>
+            </div>
+          </li>
+          <li class="session reveal">
+            <div class="session-num pixel">4회기</div>
+            <div class="session-body">
+              <p class="session-badge pixel">1:1 대면 코칭</p>
+              <h4 class="serif">나만의 포션 조제 <span>· 연금술사의 탑</span></h4>
+              <p>일상에서 틈을 다루는 구체적인 방법을 함께 만듭니다. 감정을 돌보는 루틴, 관계 속 대화법 등 나에게 맞는 포션을 처방하고 실천 과제를 정합니다.</p>
+            </div>
+          </li>
+          <li class="session reveal">
+            <div class="session-num pixel">5회기</div>
+            <div class="session-body">
+              <p class="session-badge pixel">1:1 대면 코칭</p>
+              <h4 class="serif">현실로 귀환 <span>· 현실 세계의 문</span></h4>
+              <p>실천한 시간을 돌아보며 달라진 나를 확인하고, 앞으로도 틈과 함께 살아갈 수 있도록 나만의 성장 지도를 완성합니다.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== CH 4. RESULT SEARCH ===== -->
+    <section id="result" class="chapter">
+      <div class="chapter-head">
+        <p class="chapter-label pixel reveal">CHAPTER 04</p>
+        <h2 class="serif reveal" data-delay="1">나의 <em>틈</em> 결과 찾기</h2>
+        <p class="chapter-sub reveal" data-delay="2">검사할 때 입력한 이름을 적어 주세요.</p>
+      </div>
+
+      <div class="search-panel reveal">
+        <label for="search-name" class="sr-only">이름 검색</label>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔮</span>
+          <input type="text" id="search-name" placeholder="이름을 입력하세요 (예: 홍길동)" autocomplete="off">
+          <span class="search-sync pixel" id="sync-badge">불러오는 중…</span>
+        </div>
+        <p class="search-status" id="search-status" role="status"></p>
+        <ul class="search-results" id="search-results"></ul>
+      </div>
+
+      <!-- Inline report -->
+      <article id="report" class="report" hidden>
+        <div class="report-hero">
+          <div class="report-portrait"><img id="report-portrait" src="" alt=""></div>
+          <div class="report-id">
+            <p class="pixel report-eyebrow">✦ 내면의 틈 에니어그램 결과</p>
+            <h3 id="report-name" class="serif">-</h3>
+            <p id="report-primary" class="report-primary">-</p>
+            <ul class="report-meta" id="report-meta"></ul>
+          </div>
+        </div>
+
+        <h4 class="report-title pixel">🏆 최상위 3대 유형</h4>
+        <div class="top3" id="top3-container"></div>
+
+        <h4 class="report-title pixel">🔢 1~9번 유형별 점수와 순위</h4>
+        <div class="all-scores" id="all-scores-container"></div>
+
+        <h4 class="report-title pixel">🪽 날개(Wing) 분석</h4>
+        <div class="wing" id="wing-container"></div>
+
+        <h4 class="report-title pixel">⚡ 3대 에너지 중심 (가슴 · 머리 · 장)</h4>
+        <div class="triad" id="triad-container"></div>
+
+        <h4 class="report-title pixel">📊 심층 데이터 분석 그래프</h4>
+        <div class="charts">
+          <div class="chart-card">
+            <p class="chart-title pixel">1~9번 유형 점수 분포</p>
+            <div class="chart-wrap"><canvas id="scoresBarChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <p class="chart-title pixel">유형 다면 레이더</p>
+            <div class="chart-wrap"><canvas id="triadRadarChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="report-actions">
+          <button type="button" id="btn-print-report" class="btn ghost pixel">🖨️ 인쇄 / PDF 저장</button>
+          <button type="button" id="btn-close-report" class="btn primary pixel">다른 이름 찾기</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="serif">당신의 틈이, 당신을 설명하는 가장 고유한 열쇠가 되기를.</p>
+    <p class="footer-links pixel">
+      <a href="https://enneagram-teum.vercel.app" target="_blank" rel="noopener">틈 검사 사이트 ↗</a>
+      <span>·</span>
+      <span>장소 후원 사다리 프로젝트 · (사) 찾아가는 복지문화협회</span>
+    </p>
+  </footer>
+
+  <script src="script.js?v=20261217_story1"></script>
 </body>
 </html>
