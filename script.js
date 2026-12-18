@@ -362,11 +362,12 @@ function renderTypeDetail(num, meta) {
     </div>
 
     <div class="detail-card features">
-      <h5 class="detail-title serif">✦ 캐릭터 주요 특징</h5>
+      <h5 class="detail-title serif">✦ 주요 특징</h5>
       <dl class="feature-list">
         <div><dt>성격</dt><dd>${esc(f.personality)}</dd></div>
-        <div><dt>좋아하는 것</dt><dd>${esc(f.likes)}</dd></div>
-        <div><dt>특징</dt><dd>${esc(f.characteristics)}</dd></div>
+        <div><dt>핵심 욕구</dt><dd>${esc(f.motivation)}</dd></div>
+        <div><dt>두려움</dt><dd>${esc(f.fear)}</dd></div>
+        <div><dt>행동 패턴</dt><dd>${esc(f.pattern)}</dd></div>
         <div><dt>키워드</dt><dd>${f.keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('')}</dd></div>
       </dl>
     </div>
