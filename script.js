@@ -262,6 +262,9 @@ function showReport(record) {
   ].filter(Boolean);
   document.getElementById('report-meta').innerHTML = metaItems.map(t => `<li>${esc(t)}</li>`).join('');
 
+  // Primary type detail (characteristics + strengths / weaknesses / growth)
+  renderTypeDetail(primaryNum, primaryMeta);
+
   // Top 3
   const sortedList = record.sortedList;
   document.getElementById('top3-container').innerHTML = sortedList.slice(0, 3).map((item, i) => {
@@ -343,9 +346,51 @@ function showReport(record) {
   setTimeout(() => reportEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
 
+// --- Primary type detail ---
+function renderTypeDetail(num, meta) {
+  const box = document.getElementById('type-detail-container');
+  if (!box) return;
+  const d = (typeof typeDetails !== 'undefined') ? typeDetails[num] : null;
+  if (!d) { box.innerHTML = ''; return; }
+  const f = d.features;
+  const list = arr => `<ul class="detail-list">${arr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  box.innerHTML = `
+    <div class="detail-head">
+      <p class="detail-name serif">${num}번. ${esc(meta.name)}</p>
+      <p class="detail-tagline">${esc(d.tagline)}</p>
+      <p class="detail-rift">잃어버린 틈 · <strong>${esc(d.rift)}</strong></p>
+    </div>
+
+    <div class="detail-card features">
+      <h5 class="detail-title serif">✦ 캐릭터 주요 특징</h5>
+      <dl class="feature-list">
+        <div><dt>성격</dt><dd>${esc(f.personality)}</dd></div>
+        <div><dt>좋아하는 것</dt><dd>${esc(f.likes)}</dd></div>
+        <div><dt>특징</dt><dd>${esc(f.characteristics)}</dd></div>
+        <div><dt>키워드</dt><dd>${f.keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('')}</dd></div>
+      </dl>
+    </div>
+
+    <div class="detail-trio">
+      <div class="detail-card strengths">
+        <h5 class="detail-title serif">💪 강점</h5>
+        ${list(d.strengths)}
+      </div>
+      <div class="detail-card weaknesses">
+        <h5 class="detail-title serif">⚠️ 약점</h5>
+        ${list(d.weaknesses)}
+      </div>
+      <div class="detail-card growth">
+        <h5 class="detail-title serif">🌱 보완할 방향</h5>
+        ${list(d.growth)}
+      </div>
+    </div>`;
+}
+
 // --- Charts ---
 function renderCharts(scores) {
   if (typeof Chart === 'undefined') return;
+  Chart.defaults.font.family = "'Pretendard', -apple-system, 'Apple SD Gothic Neo', sans-serif";
   const labels = ['1번 시계공', '2번 큐피드', '3번 달리는소녀', '4번 거울수집가', '5번 방랑자', '6번 예언자', '7번 광대', '8번 기사', '9번 거인'];
   const data = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => extractScore(scores, i));
   const colors = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => archetypesMeta[i].color);
@@ -384,7 +429,7 @@ function renderCharts(scores) {
         data: {
           labels: ['1.시계공', '2.큐피드', '3.소녀', '4.거울', '5.방랑자', '6.예언자', '7.광대', '8.기사', '9.거인'],
           datasets: [{
-            label: '에니어그램 다면 분포', data,
+            label: '유형별 다면 분포', data,
             backgroundColor: 'rgba(124, 92, 255, 0.28)', borderColor: '#a78bfa', borderWidth: 2,
             pointBackgroundColor: '#60a5fa', pointBorderColor: '#fff', pointHoverRadius: 5
           }]
