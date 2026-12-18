@@ -414,12 +414,15 @@ function setupScrollEffects() {
     if (el.dataset.delay) el.style.setProperty('--i', el.dataset.delay);
   });
 
-  // Waypoints light up in order
-  document.querySelectorAll('.waypoint').forEach((wp, i) => wp.style.setProperty('--w', i));
+  // Steps 1 → 5 light up in order
+  document.querySelectorAll('#steps-visual .step-glow').forEach((el, i) => el.style.setProperty('--s', i));
+  document.querySelectorAll('#steps-visual .step-mark').forEach((el, i) => el.style.setProperty('--s', i));
+
+  const animated = document.querySelectorAll('.reveal, .link-cards');
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window)) {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+    animated.forEach(el => el.classList.add('in'));
   } else {
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -429,7 +432,7 @@ function setupScrollEffects() {
         }
       });
     }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    animated.forEach(el => io.observe(el));
   }
 
   // Active chapter in nav
@@ -445,14 +448,10 @@ function setupScrollEffects() {
     document.querySelectorAll('section.chapter').forEach(s => chapterIO.observe(s));
   }
 
-  // Topbar background + potion gauge
+  // Topbar background
   const topbar = document.getElementById('topbar');
-  const fill = document.getElementById('potion-fill');
   let ticking = false;
   const onScroll = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? window.scrollY / max : 0;
-    fill.style.height = `${Math.min(100, ratio * 100)}%`;
     topbar.classList.toggle('scrolled', window.scrollY > 40);
     ticking = false;
   };
@@ -460,6 +459,20 @@ function setupScrollEffects() {
     if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
   onScroll();
+}
+
+// --- Poster lightbox (QR click) ---
+function setupPosterLightbox() {
+  const box = document.getElementById('poster-lightbox');
+  const openBtn = document.getElementById('btn-open-poster');
+  const closeBtn = document.getElementById('poster-close');
+  if (!box || !openBtn) return;
+  const open = () => { box.hidden = false; document.body.style.overflow = 'hidden'; closeBtn.focus(); };
+  const close = () => { box.hidden = true; document.body.style.overflow = ''; openBtn.focus({ preventScroll: true }); };
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
 }
 
 function createStars() {
@@ -486,6 +499,7 @@ function createStars() {
 document.addEventListener('DOMContentLoaded', () => {
   createStars();
   setupScrollEffects();
+  setupPosterLightbox();
 
   let debounce;
   searchInput.addEventListener('input', () => {

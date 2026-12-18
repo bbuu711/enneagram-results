@@ -7,7 +7,7 @@
   <meta name="description" content="틈을 발견하고, 틈을 치유할 포션을 처방받는 곳. 내면의 틈 에니어그램 검사 결과를 확인하는 포션 부스입니다.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm/style.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261217_story1">
+  <link rel="stylesheet" href="style.css?v=20261219_story3">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -28,10 +28,10 @@
     <a href="#result" class="topbar-cta pixel">결과 찾기 →</a>
   </header>
 
-  <!-- Scroll progress potion -->
-  <div class="progress-potion" aria-hidden="true">
-    <div class="progress-potion-neck"></div>
-    <div class="progress-potion-body"><div class="progress-potion-fill" id="potion-fill"></div></div>
+  <!-- Poster lightbox -->
+  <div class="lightbox" id="poster-lightbox" hidden role="dialog" aria-modal="true" aria-label="사다리 프로젝트 포스터">
+    <button type="button" class="lightbox-close" id="poster-close" aria-label="닫기">✕</button>
+    <img src="assets/sadari_poster.jpg" alt="(사) 찾아가는 복지문화협회 사다리 프로젝트 5기 참여자 모집 포스터">
   </div>
 
   <main>
@@ -41,7 +41,7 @@
         <img src="assets/booth_hero.jpg" alt="밤하늘 아래 빛나는 포션이 진열된 포션 부스">
       </div>
       <div class="intro-copy">
-        <p class="eyebrow pixel reveal">내면의 틈 · ENNEAGRAM POTION BOOTH</p>
+        <p class="eyebrow pixel reveal">내면의 틈 · INNER POTION BOOTH</p>
         <h1 class="serif reveal" data-delay="1">틈을 치유하는<br><em>포션 부스</em></h1>
         <p class="lead reveal" data-delay="2">당신이 발견한 틈에 꼭 맞는 포션을 처방해 드립니다.</p>
       </div>
@@ -59,36 +59,31 @@
       </div>
 
       <div class="story-lines">
-        <p class="reveal">에니어 검사로 자신의 <strong>틈</strong>을 찾은 여행자들이 찾아오는 곳.</p>
-        <p class="reveal">포션 부스는 그 틈을 해결할 수 있는 <strong>포션</strong>, 곧 나만의 방법을 알려주는 상담 부스입니다.</p>
+        <p class="reveal">이곳은 여행자들이 자신의 <strong>틈</strong>을 발견하고, 그 틈을 채우기 위해 오는 곳입니다.</p>
+        <p class="reveal">앞서 찾은 틈이 그저 게임 안에서만, 내 캐릭터에게만 해당된다고 생각하면 큰 오산입니다.</p>
+        <p class="reveal">게임 캐릭터이지만, 나와 닮아있기에 <strong>현실의 나에게도</strong> 비슷한 틈이 있는 것이죠.</p>
+        <p class="story-question serif reveal">당신의 틈은 무엇인가요?</p>
+        <p class="reveal">이곳, 포션 부스에서는 그 틈을 해결할 수 있는 <strong>포션</strong>, 곧 나만의 방법을 알려주는 곳입니다.</p>
       </div>
 
-      <ol class="flow">
-        <li class="flow-step reveal" data-delay="0">
-          <div class="flow-icon">🔍</div>
-          <p class="flow-num pixel">STEP 1</p>
-          <h3 class="serif">틈을 알려드려요</h3>
-          <p>검사 결과로 나에게 어떤 틈이 있는지 함께 살펴봅니다.</p>
-        </li>
-        <li class="flow-arrow reveal" data-delay="1" aria-hidden="true">✦</li>
-        <li class="flow-step reveal" data-delay="2">
-          <div class="flow-icon">🧪</div>
-          <p class="flow-num pixel">STEP 2</p>
-          <h3 class="serif">포션을 처방해요</h3>
-          <p>그 틈을 어떻게 해결할 수 있는지 방향을 알려드립니다.</p>
-        </li>
-        <li class="flow-arrow reveal" data-delay="3" aria-hidden="true">✦</li>
-        <li class="flow-step reveal" data-delay="4">
-          <div class="flow-icon">🚪</div>
-          <p class="flow-num pixel">STEP 3</p>
-          <h3 class="serif">현실로 돌아가요</h3>
-          <p>틈을 치유하며 살아갈 수 있도록 끝까지 안내합니다.</p>
-        </li>
-      </ol>
+      <!-- Running scene: unresolved 틈 knocks the traveler down -->
+      <figure class="run-scene reveal" id="run-scene" aria-label="틈을 해결하지 못한 여행자가 달리다가 틈의 공격을 맞고 쓰러지는 애니메이션">
+        <p class="run-scene-tag pixel">틈을 해결하지 못했을 때</p>
+        <div class="run-stage">
+          <div class="run-stars"></div>
+          <div class="run-ground"></div>
+          <div class="runner">
+            <img src="assets/traveler_run.png" alt="">
+          </div>
+          <div class="rift-attack pixel">틈</div>
+          <div class="impact"></div>
+          <div class="down-text pixel">…다시 일어나기 힘들어</div>
+        </div>
+      </figure>
 
       <blockquote class="big-quote serif reveal">
         이 틈을 해결해야<br>
-        결국, <em>현실 세계</em>로 돌아갈 수 있습니다.
+        결국, <em>현실</em>에서도 잘 살아갈 수 있습니다.
       </blockquote>
     </section>
 
@@ -99,31 +94,58 @@
         <h2 class="serif reveal" data-delay="1">소속 확인</h2>
       </div>
 
-      <div class="belong-grid">
-        <figure class="belong-poster reveal" data-anim="left">
-          <img src="assets/sadari_poster.jpg" alt="(사) 찾아가는 복지문화협회 사다리 프로젝트 5기 참여자 모집 포스터">
-        </figure>
+      <!-- Two linked cards -->
+      <div class="link-cards" id="link-cards">
+        <div class="id-card reveal" data-anim="left">
+          <p class="id-card-label pixel">✦ 후원 · 장소 제공</p>
+          <h3 class="serif">사다리 프로젝트</h3>
+          <p class="id-card-org">(사) 찾아가는 복지문화협회</p>
+          <p class="id-card-desc">청년들 간의 격차를 줄이고, 모두가 더 나은 미래로 나아갈 수 있도록 지원합니다.</p>
+          <ul class="tag-row">
+            <li>진로 코칭</li>
+            <li>심리 상담</li>
+            <li>전액 지원</li>
+          </ul>
+        </div>
 
+        <div class="link-thread" aria-hidden="true">
+          <svg viewBox="0 0 120 80" preserveAspectRatio="none">
+            <path class="thread thread-a" d="M0,40 C20,10 40,10 60,40 C80,70 100,70 120,40" />
+            <path class="thread thread-b" d="M0,40 C20,70 40,70 60,40 C80,10 100,10 120,40" />
+            <path class="thread-flow" d="M0,40 C20,10 40,10 60,40 C80,70 100,70 120,40" />
+            <path class="thread-flow" d="M120,40 C100,10 80,10 60,40 C40,70 20,70 0,40" />
+          </svg>
+          <span class="link-knot">✦</span>
+        </div>
+
+        <div class="id-card reveal" data-anim="right">
+          <p class="id-card-label pixel">✦ 전시 · 서사 게임</p>
+          <h3 class="serif">틈:그 너머의 비밀</h3>
+          <p class="id-card-org">내면의 틈 에니어그램 게임</p>
+          <p class="id-card-desc">사람들에게 공감되는 틈의 서사를 통해 나의 틈을 탓하기 보다 함께 나아갈 수 있다는 이야기를 전합니다.</p>
+          <ul class="tag-row">
+            <li>공감의 서사</li>
+            <li>자기 이해</li>
+            <li>함께 나아감</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="belong-bottom">
         <div class="belong-copy">
-          <div class="id-card reveal" data-anim="right">
-            <p class="id-card-label pixel">✦ 후원 · 장소 제공</p>
-            <h3 class="serif">사다리 프로젝트</h3>
-            <p class="id-card-org">(사) 찾아가는 복지문화협회</p>
-            <p class="id-card-desc">청년들 간의 격차를 줄이고, 모두가 더 나은 미래로 나아갈 수 있도록 지원합니다.</p>
-            <ul class="tag-row">
-              <li>진로 코칭</li>
-              <li>심리 상담</li>
-              <li>전액 지원</li>
-            </ul>
-          </div>
-
           <div class="story-lines compact">
             <p class="reveal">사다리 프로젝트가 <strong>이 게임의 취지</strong>에 공감해 장소를 후원해 주셨고, 덕분에 이 전시가 열리게 되었습니다.</p>
             <p class="reveal" data-delay="1">그리고 전시에 참가한 여러분의 이야기를 듣기 위해, <strong>코칭사(틈 힐러)</strong>도 함께하고 있습니다.</p>
           </div>
-
           <a class="text-link pixel reveal" data-delay="2" href="https://www.icvw.net" target="_blank" rel="noopener">협회 홈페이지 www.icvw.net ↗</a>
         </div>
+
+        <figure class="qr-card reveal" data-anim="zoom">
+          <button type="button" class="qr-button" id="btn-open-poster" aria-label="사다리 프로젝트 포스터 크게 보기">
+            <img src="assets/sadari_qr.svg" alt="사다리 프로젝트 포스터 QR 코드">
+          </button>
+          <figcaption class="pixel">사다리 프로젝트 포스터</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -160,65 +182,44 @@
         <em>나의 틈</em>을 알아보고, 더 나아가 <em>나</em>를 알아봅니다.
       </blockquote>
 
-      <!-- Coaching journey -->
+      <!-- Ladder Project 5-session coaching -->
       <div class="journey">
         <div class="journey-head">
-          <p class="chapter-label pixel reveal">FREE COACHING · 5회기</p>
-          <h3 class="serif reveal" data-delay="1">틈을 다루는 법까지,<br>5회기 무료 코칭 여정</h3>
-          <p class="reveal" data-delay="2">틈을 알아보는 것에서 끝나지 않고, 틈을 해결하고 다루는 법까지 이어지는 5회기 무료 코칭을 진행하고 있습니다.<br>오늘은 후원 덕분에 <strong>틈에 대해 알려주는 1회기</strong>를 전시 참가자 모두에게 무료로 제공합니다.</p>
+          <p class="chapter-label pixel reveal">LADDER PROJECT · 5회기 코칭</p>
+          <h3 class="serif reveal" data-delay="1">현실의 틈을 해결하는<br>5회기 무료 코칭</h3>
+          <p class="reveal" data-delay="2">사다리 프로젝트에서는 현실에서 마주하는 틈을 해결하고, 그 틈을 다루며 살아갈 수 있도록 5회기 무료 코칭을 진행하고 있습니다.<br>오늘은 후원 덕분에 <strong>틈에 대해 알려주는 1회기</strong>를 전시 참가자 모두에게 무료로 제공하고, 2~5회기는 코치와 따로 만나 1:1로 진행합니다.</p>
         </div>
 
-        <div class="journey-map reveal" id="journey-map" data-anim="zoom">
-          <img src="assets/coaching_map.jpg" alt="포션 부스에서 출발해 숲, 수정 동굴, 연금술사의 탑을 지나 현실 세계의 문으로 이어지는 코칭 여정 지도">
-          <span class="waypoint" style="left:14.9%;top:61.2%" data-step="1"><b>1</b><em>틈 발견</em></span>
-          <span class="waypoint" style="left:31.4%;top:47.4%" data-step="2"><b>2</b><em>틈의 뿌리</em></span>
-          <span class="waypoint" style="left:48.7%;top:64.8%" data-step="3"><b>3</b><em>틈 속의 빛</em></span>
-          <span class="waypoint" style="left:66.4%;top:60.8%" data-step="4"><b>4</b><em>포션 조제</em></span>
-          <span class="waypoint" style="left:86.5%;top:55.6%" data-step="5"><b>5</b><em>현실 귀환</em></span>
-        </div>
+        <div class="steps-visual reveal" id="steps-visual" data-anim="zoom">
+          <img src="assets/growth_steps.jpg" alt="다섯 개의 유리 계단이 위로 이어지며 빛을 향해 오르는 모습">
+          <span class="step-glow" style="left:25.1%;top:78%"></span>
+          <span class="step-glow" style="left:37.7%;top:64.8%"></span>
+          <span class="step-glow" style="left:50.2%;top:50.9%"></span>
+          <span class="step-glow" style="left:62.6%;top:36.4%"></span>
+          <span class="step-glow" style="left:75%;top:22.5%"></span>
 
-        <ol class="sessions">
-          <li class="session today reveal">
-            <div class="session-num pixel">1회기</div>
-            <div class="session-body">
-              <p class="session-badge pixel">TODAY · 오늘 부스에서 무료</p>
-              <h4 class="serif">틈 발견 <span>· 포션 부스</span></h4>
-              <p>에니어 검사 결과로 나의 주유형과 날개, 에너지 중심을 함께 읽고, 나에게 있는 틈에 이름을 붙여 봅니다.</p>
-            </div>
-          </li>
-          <li class="session reveal">
-            <div class="session-num pixel">2회기</div>
-            <div class="session-body">
-              <p class="session-badge pixel">1:1 대면 코칭</p>
-              <h4 class="serif">틈의 뿌리 <span>· 안개 숲</span></h4>
-              <p>내 삶의 장면(관계, 일, 감정) 속에서 틈이 드러나는 순간과 반복되는 패턴을 찾고, 그 아래 숨은 두려움과 바람을 함께 들여다봅니다.</p>
-            </div>
-          </li>
-          <li class="session reveal">
-            <div class="session-num pixel">3회기</div>
-            <div class="session-body">
-              <p class="session-badge pixel">1:1 대면 코칭</p>
-              <h4 class="serif">틈 속의 빛 <span>· 수정 동굴</span></h4>
-              <p>틈을 고쳐야 할 약점이 아닌 나만의 강점과 가치로 다시 바라봅니다. 내가 건강할 때와 지칠 때의 모습을 비교하며 나를 더 깊이 이해합니다.</p>
-            </div>
-          </li>
-          <li class="session reveal">
-            <div class="session-num pixel">4회기</div>
-            <div class="session-body">
-              <p class="session-badge pixel">1:1 대면 코칭</p>
-              <h4 class="serif">나만의 포션 조제 <span>· 연금술사의 탑</span></h4>
-              <p>일상에서 틈을 다루는 구체적인 방법을 함께 만듭니다. 감정을 돌보는 루틴, 관계 속 대화법 등 나에게 맞는 포션을 처방하고 실천 과제를 정합니다.</p>
-            </div>
-          </li>
-          <li class="session reveal">
-            <div class="session-num pixel">5회기</div>
-            <div class="session-body">
-              <p class="session-badge pixel">1:1 대면 코칭</p>
-              <h4 class="serif">현실로 귀환 <span>· 현실 세계의 문</span></h4>
-              <p>실천한 시간을 돌아보며 달라진 나를 확인하고, 앞으로도 틈과 함께 살아갈 수 있도록 나만의 성장 지도를 완성합니다.</p>
-            </div>
-          </li>
-        </ol>
+          <div class="step-mark" style="left:25.1%;top:78%">
+            <div class="step-label"><p class="step-tag pixel">STEP 1 · 오늘 무료</p><h4 class="serif">틈 발견</h4><p class="step-desc">에니어그램으로 나의 틈 이해하기</p></div>
+            <b>1</b>
+          </div>
+          <div class="step-mark" style="left:37.7%;top:64.8%">
+            <div class="step-label"><p class="step-tag pixel">STEP 2 · 1:1</p><h4 class="serif">패턴 탐색</h4><p class="step-desc">틈이 드러나는 삶의 장면 찾기</p></div>
+            <b>2</b>
+          </div>
+          <div class="step-mark" style="left:50.2%;top:50.9%">
+            <div class="step-label"><p class="step-tag pixel">STEP 3 · 1:1</p><h4 class="serif">강점 전환</h4><p class="step-desc">틈을 나만의 강점으로 다시 보기</p></div>
+            <b>3</b>
+          </div>
+          <div class="step-mark" style="left:62.6%;top:36.4%">
+            <div class="step-label"><p class="step-tag pixel">STEP 4 · 1:1</p><h4 class="serif">실천 설계</h4><p class="step-desc">일상에서 틈을 다룰 방법 세우기</p></div>
+            <b>4</b>
+          </div>
+          <div class="step-mark" style="left:75%;top:22.5%">
+            <div class="step-label"><p class="step-tag pixel">STEP 5 · 1:1</p><h4 class="serif">성장 정착</h4><p class="step-desc">변화를 점검하고 꾸준히 이어가기</p></div>
+            <b>5</b>
+          </div>
+          <div class="step-goal serif">더 나은 나</div>
+        </div>
       </div>
     </section>
 
@@ -294,6 +295,6 @@
     </p>
   </footer>
 
-  <script src="script.js?v=20261217_story1"></script>
+  <script src="script.js?v=20261219_story3"></script>
 </body>
 </html>
